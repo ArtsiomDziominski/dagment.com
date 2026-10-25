@@ -53,7 +53,8 @@ export default defineNuxtConfig({
     '@/plugins/core-components.js',
     { src: '~/plugins/client-components.js', ssr: false },
     { src: '~/plugins/directives', ssr: false },
-    { src: '~/plugins/material-ui.js', mode: 'client' }
+    { src: '~/plugins/material-ui.js', mode: 'client' },
+    { src: '~/plugins/client-init.js', mode: 'client' }
   ],
 
   // Auto import components (https://go.nuxtjs.dev/config-components)

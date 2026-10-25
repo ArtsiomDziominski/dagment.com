@@ -1,5 +1,17 @@
 <template lang="pug">
-.flex.gap-6 search page
+.flex.gap-6
+  Sidebar
+    SearchFiltersSidebar(
+      :entityType="entityType"
+      :apiFilters="resFilters"
+      :filterParams="filterParams"
+      @save="saveFilters"
+      @load="$setPopup('load-filters')"
+      @change="$emit('change')"
+    )
+
+  .grow.overflow-x-auto
+    slot
 </template>
 
 <script>

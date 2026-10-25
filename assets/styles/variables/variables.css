@@ -1,0 +1,84 @@
+html {
+  --container-width-1: 1260px;
+  --container-width-2: 1358px;
+  --border-radius-0: 2px;
+  --border-radius-1: 3px;
+  --border-radius-2: 4px;
+  --border-radius-3: 16px;
+  --border-radius-4: 8px;
+
+  /* Colors */
+  --color-blue-1: #34428b;
+  --color-blue-2: #2b61d0;
+  --color-blue-3: #1976d2;
+  --color-blue-5: #ced5f7;
+  --color-blue-6: #cfe5f8;
+  --color-blue-7: #0b57d0;
+  --color-blue-8: #0375d2;
+  --color-blue-9: #c2e7ff;
+  --color-blue-10: #c8b3fd;
+
+  --color-green-1: #52bd94;
+  --color-green-2: #4caf50;
+  --color-green-3: #3ba13f;
+  --color-green-4: #2f9533;
+  --color-green-5: #e2f2e3;
+  --color-green-6: #2d8647;
+  --color-green-7: #017949;
+  --color-green-8: #90d0a5;
+
+  --color-yellow-1: #eabc5f;
+  --color-yellow-2: #fef8e5;
+
+  --color-red-1: #b03d3d;
+  --color-red-2: #bf3e3e;
+  --color-red-3: #ba1a1a;
+  --color-red-4: #fee8e7;
+
+  --color-white: #ffffff;
+
+  --color-light-1: #ededed;
+  --color-light-2: #aeaeae;
+  --color-light-3: #6c6c6c;
+  --color-light-4: #f5f5f5;
+  --color-light-5: #e3e3e3;
+  --color-light-6: #eaeaea;
+  --color-light-7: #d4d3d3;
+  --color-light-8: #e0e0e0;
+  --color-light-9: #fafafa;
+  --color-light-10: #f5f5f5;
+  --color-light-11: #efefef;
+
+  --color-gray-1: #757575;
+  --color-gray-2: #454545;
+  --color-gray-3: #dbdbdb;
+  --color-gray-4: #7f7f7f;
+  --color-gray-5: #373737;
+  --color-gray-6: #d6d6d6;
+
+  --color-dark-1: #323030;
+  --color-dark-2: #3a3838;
+  --color-dark-3: #333333;
+  --color-dark-4: #1a1a1a;
+  --color-dark-4-rgb: 26, 26, 26;
+  --color-dark-5: #1f1f1f;
+
+  --color-black-rgb: 0, 0, 0;
+
+  /* --color-white: #ffffff; */
+  /* --color-light-1: #ededed; */
+  /* --color-light-4: #f5f5f5; */
+  /* --color-red-3: #ba1a1a; */
+  /* --color-green-6: #2d8647; */
+  /* --color-blue-6: #cfe5f8; */
+  /* --color-gray-2: #454545; */
+  /* --color-gray-3: #dbdbdb; */
+  /* --color-blue-7: #0b57d0; */
+
+  /* Transitions */
+  --transition-default: 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
+  --transition-long: 0.6s cubic-bezier(0.25, 0.8, 0.5, 1);
+
+  --mat-app-elevation-shadow-level-2: 0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+}

@@ -1,0 +1,19 @@
+{
+  "vueCompilerOptions": {
+    "target": 2.7
+    // "plugins": [
+    //   "@volar/vue-language-plugin-pug"
+    // ]
+  },
+  "compilerOptions": {
+    "jsx": "preserve",
+    "baseUrl": ".",
+    "paths": {
+      "~/*": ["./*"],
+      "@/*": ["./*"],
+      "~~/*": ["./*"],
+      "@@/*": ["./*"]
+    }
+  },
+  "exclude": ["node_modules", ".nuxt", "dist"]
+}

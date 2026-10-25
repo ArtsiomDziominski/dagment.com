@@ -1,0 +1,58 @@
+:root {
+  --md-ref-typeface-brand: var(--font-family-primary);
+  --md-ref-typeface-plain: var(--font-family-primary);
+  --md-sys-color-primary: var(--color-blue-7);
+  --md-sys-color-on-primary: var(--color-white);
+  --md-primary-tab-container-color: var(--color-white);
+
+  --md-sys-color: rgba(55, 55, 55, 0.15);
+  --md-sys-color-secondary: rgba(55, 55, 55, 0.15);
+  --md-switch-selected-track-color: var(--color-blue-6);
+  --md-switch-selected-handle-color: var(--color-blue-7);
+  --md-switch-selected-hover-track-color: var(--color-blue-6);
+  --md-switch-selected-hover-handle-color: var(--color-blue-7);
+  --md-switch-selected-focus-track-color: var(--color-blue-6);
+  --md-switch-selected-focus-handle-color: var(--color-blue-7);
+  --md-switch-selected-pressed-track-color: var(--color-blue-6);
+  --md-switch-selected-pressed-handle-color: var(--color-blue-7);
+  --md-switch-handle-color: var(--color-gray-6);
+  --md-switch-pressed-handle-color: var(--color-gray-6);
+  --md-switch-track-outline-color: var(--color-gray-6);
+  --md-switch-track-color: var(--color-light-10);
+  --md-switch-hover-handle-color: var(--color-gray-6);
+  --md-switch-focus-handle-color: var(--color-gray-6);
+  --md-switch-hover-track-color: var(--color-light-10);
+  --md-switch-pressed-track-color: var(--color-light-10);
+  --md-switch-hover-track-outline-color: var(--color-gray-6);
+  --md-switch-focus-track-outline-color: var(--color-gray-6);
+  --md-switch-pressed-track-outline-color: var(--color-gray-6);
+  --md-switch-pressed-track-outline-color: var(--color-gray-6);
+
+  --md-menu-container-color: var(--color-white);
+  --md-menu-item-container-color: var(--color-white);
+  --md-menu-item-selected-container-color: var(--color-white);
+  --md-menu-item-label-text-size: 15px;
+  --md-menu-item-one-line-container-height: 48px;
+  --md-menu-item-two-line-container-height: 18px;
+  --md-menu-item-bottom-space: 0px;
+  --md-menu-item-top-space: 0px;
+
+  --md-outlined-text-field-input-text-size: 14px;
+  --md-outlined-text-field-label-text-size: 14px;
+  --md-outlined-text-field-label-text-color: var(--color-gray-5);
+  --md-outlined-text-field-input-text-suffix-color: var(--color-gray-4);
+  --md-outlined-select-text-field-input-text-size: 14px;
+  --md-outlined-select-text-field-label-text-size: 14px;
+  --md-outlined-select-text-field-label-text-color: var(--color-gray-5);
+  --md-outlined-select-text-field-input-text-color: var(--color-gray-5);
+
+  --md-filled-tonal-icon-button-container-color: var(--color-light-11);
+  --md-filled-tonal-icon-button-icon-color: var(--color-gray-5);
+
+  --md-primary-tab-active-label-text-color: var(--color-blue-7);
+  --md-primary-tab-label-text-color: var(--color-gray-5);
+
+  --md-input-chip-container-height: 26px;
+  --md-input-chip-leading-space: 6px;
+  --md-input-chip-label-text-size: 12px;
+}

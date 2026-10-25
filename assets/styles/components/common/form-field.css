@@ -1,0 +1,10 @@
+.common-form-field-component {
+  display: flex;
+  flex-direction: column;
+  .label {
+    margin-bottom: 15px;
+    color: #323030;
+    font-size: 13px;
+    text-transform: uppercase;
+  }
+}

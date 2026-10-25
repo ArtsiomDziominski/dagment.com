@@ -1,0 +1,35 @@
+.notice-component {
+  position: fixed;
+  top: 10px;
+  right: 0;
+  left: 0;
+  z-index: 222;
+  width: 100%;
+  max-width: 400px;
+  margin: auto;
+  padding: 12px 16px;
+  color: #747474;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 20px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0px 0px 20px 3px rgba(var(--color-black-rgb), 0.1);
+  user-select: none;
+  pointer-events: none;
+
+  &.error {
+    color: white;
+    background-color: #e90e4b;
+  }
+
+  &.success {
+    color: white;
+    background-color: #1fcd7e;
+  }
+
+  @media (--xs) {
+    top: 15px;
+    max-width: calc(100% - 30px);
+  }
+}

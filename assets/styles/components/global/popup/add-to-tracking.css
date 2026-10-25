@@ -1,0 +1,36 @@
+.add-to-tracking-popup-component {
+  .list {
+    max-height: 270px;
+    overflow: auto;
+  }
+  .item {
+    width: 100%;
+    padding: 2px 8px;
+    padding-right: 12px;
+    transition: var(--transition-default);
+    user-select: none;
+    &:hover {
+      background: rgba(0, 0, 0, 0.05);
+      .rect-buttons {
+        opacity: 1;
+      }
+    }
+    a {
+      color: #2e56c3;
+      font-size: 14px;
+    }
+    .rect-buttons {
+      opacity: 0;
+    }
+  }
+
+  .checkbox {
+    width: 25%;
+    @media (--sm) {
+      width: calc(100% / 3);
+    }
+    @media (--xs) {
+      width: 50%;
+    }
+  }
+}

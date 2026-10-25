@@ -1,0 +1,30 @@
+.breabcrumbs-component {
+  padding: 20px 23px 0 20px;
+  max-width: 100%;
+  .breabcrumbs-wrapper {
+    max-width: 88%;
+  }
+  .breabcrumbs-container {
+    a {
+      &:hover {
+        opacity: 0.6;
+      }
+    }
+    .icon:last-child {
+      display: none;
+    }
+  }
+  md-icon.bread-crumbs {
+    color: var(--color-gray-4);
+  }
+}
+
+.breabcrumbs-component h1 {
+  font-size: 25px;
+  letter-spacing: 1.1px;
+  @media (max-width: 768px) {
+    font-size: 23px;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+}

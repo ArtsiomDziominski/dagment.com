@@ -1,0 +1,35 @@
+.add-edit-tracking-component {
+  .block-title {
+    font-size: var(--font-size-middle);
+    line-height: 1;
+  }
+
+  .fields-container {
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+    @media (--xs) {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  .field {
+    width: calc(25% - 40px);
+    margin: 0 20px;
+    margin-bottom: 40px;
+    @media (--md) {
+      width: calc(100% / 3 - 40px);
+    }
+    @media (--sm) {
+      width: calc(50% - 40px);
+    }
+    @media (--xs) {
+      width: 100%;
+      margin-right: 0;
+      margin-left: 0;
+    }
+    &.single {
+      margin-bottom: 0;
+    }
+  }
+}

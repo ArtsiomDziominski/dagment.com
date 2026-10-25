@@ -1,0 +1,100 @@
+.button-component {
+  --button-height: 32px;
+  --button-color-hover: var(--button-color);
+  --button-background: transparent;
+  --button-background-hover: var(--color-light-4);
+  --button-border: var(--button-background);
+  --button-border-hover: var(--button-background-hover);
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  height: var(--button-height);
+  padding: 0 15px;
+  overflow: hidden;
+  color: var(--button-color);
+  font-size: 15px;
+  background-color: var(--button-background);
+  border: 1px solid var(--button-border);
+  border-radius: var(--button-height);
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition-default);
+  user-select: none;
+
+  &:hover:not(.disabled),
+  &:focus:not(.disabled) {
+    color: var(--button-color-hover);
+    background-color: var(--button-background-hover);
+    border-color: var(--button-border-hover);
+  }
+  &.w-full {
+    width: 100%;
+  }
+  &.disabled {
+    cursor: default;
+    opacity: 0.5;
+  }
+  &.outline {
+    background: transparent;
+    border: 1px solid #000;
+    &.theme-white {
+      --button-color: var(--color-gray-2);
+      border: 1px solid var(--color-gray-4);
+      --button-background-hover: trasparent;
+      --button-color-hover: var(--color-light-2);
+      &:hover {
+        border-color: var(--color-light-2);
+      }
+    }
+  }
+  &.theme {
+    &-blue {
+      --button-color: var(--color-white);
+      --button-background: var(--color-blue-2);
+      --button-background-hover: var(--color-blue-1);
+    }
+    &-red {
+      --button-color: var(--color-white);
+      --button-background: var(--color-red-1);
+      --button-background-hover: var(--color-red-2);
+    }
+    &-green {
+      --button-color: var(--color-white);
+      --button-background: var(--color-green-6);
+      --button-background-hover: var(--color-green-3);
+    }
+    &-white {
+      border-color: #eaeaea;
+      --button-color: var(--color-light-2);
+      --button-background: var(--color-white);
+      --button-background-hover: var(--color-light-4);
+      --button-border-hover: var(--color-light-2);
+      --button-color-hover: var(--color-gray-5);
+    }
+    &-gray {
+      --button-color: var(--color-gray-2);
+      --button-background: var(--color-light-1);
+    }
+    &-gray-1 {
+      --button-color: var(--color-light-2);
+      --button-color-hover: var(--color-gray-5);
+      --button-background: var(--color-light-5);
+      --button-background-hover: var(--color-light-5);
+    }
+  }
+  &.size {
+    &-1 {
+      --button-height: 40px;
+      padding: 0 30px;
+      font-size: 14px;
+    }
+    &-2 {
+      --button-height: 55px;
+      padding: 0 50px;
+      font-size: 20px;
+    }
+  }
+}

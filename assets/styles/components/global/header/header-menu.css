@@ -1,0 +1,38 @@
+.header-menu-component {
+  position: relative;
+
+  .menu-container {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+
+    .menu {
+      padding: 8px 0;
+      background-color: var(--color-white);
+      border-radius: var(--border-radius-2);
+      box-shadow: var(--mat-app-elevation-shadow-level-2);
+      .item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 200px;
+        height: 56px;
+        padding: 0 12px;
+        cursor: pointer;
+        &:hover:not(.active) {
+          background: var(--color-light-1);
+        }
+        &.active {
+          background: var(--color-blue-6);
+        }
+      }
+    }
+
+    .dynamic-menu {
+      position: absolute;
+      top: 0;
+      transform: translateX(100%);
+    }
+  }
+}

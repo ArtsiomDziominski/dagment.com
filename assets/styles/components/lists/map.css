@@ -1,0 +1,30 @@
+.map-component {
+  position: relative;
+  flex-grow: 1;
+  flex-shrink: 0;
+  svg {
+    position: sticky;
+    top: 60px;
+    display: block;
+    width: 90%;
+    height: auto;
+    margin: 60px auto;
+    @media (--sm) {
+      margin: 20px 0;
+    }
+  }
+  path {
+    transition: 300ms ease;
+    fill: #cacaca;
+    stroke: #dddddd;
+    stroke-width: 0.25px;
+    &.filled {
+      cursor: pointer;
+      fill: #4caf50;
+      &:hover,
+      &:focus {
+        fill: #fae042;
+      }
+    }
+  }
+}

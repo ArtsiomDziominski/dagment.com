@@ -1,0 +1,132 @@
+.pricing-component {
+  width: 100%;
+  min-width: 0;
+  margin: 0 auto;
+  .pricing-component-item {
+    width: 230px;
+    @media (--xs) {
+      width: 100%;
+    }
+  }
+  .pricing-component-btn {
+    width: 160px;
+  }
+  .pricing-component-item-container {
+    @media (--xs) {
+      width: 100%;
+    }
+  }
+  .pricing-new-grid {
+    position: relative;
+    display: grid;
+    &.comparison {
+      /* grid-template-columns: 320px repeat(3, 250px) auto; */
+      grid-template-columns: 25% repeat(3, 25%) auto;
+      @media (--xl-2) {
+        grid-template-columns: 31% repeat(3, 23%) auto;
+      }
+      @media (--lg) {
+        grid-template-columns: 300px repeat(3, 230px) auto;
+      }
+      &:hover {
+        .tooltip {
+          display: block;
+        }
+      }
+    }
+    &.pricing {
+      grid-template-columns: 25% repeat(3, 25%) auto;
+      @media (--xl-2) {
+        grid-template-columns: 31% repeat(3, 23%) auto;
+      }
+      @media (--lg) {
+        grid-template-columns: 300px repeat(3, 230px) auto;
+      }
+      &:hover:not(:first-child) {
+        background: var(--color-light-11);
+      }
+    }
+    &.pricing {
+      .pricing-table-cell {
+        border-top: 1px solid var(--color-light-6);
+      }
+    }
+    &.comparison:not(:nth-of-type(2)):not(:nth-of-type(3)) {
+      .pricing-table-cell {
+        border-top: 1px solid var(--color-light-6);
+      }
+    }
+  }
+  .pricing-table {
+    @media (--lg) {
+      overflow-x: auto;
+    }
+  }
+
+  .pricing-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(180px, 320px) repeat(6, minmax(165px, 1fr));
+    @media (--xl) {
+      grid-template-columns: 200px repeat(6, minmax(165px, 1fr));
+    }
+  }
+  .pricing-tarifs {
+    @media (--lg) {
+      overflow-x: auto;
+    }
+  }
+
+  .pricing-component-item-container {
+    .tooltip {
+      position: absolute;
+      bottom: calc(100% - 65px);
+      margin-left: 13px;
+      z-index: 10000;
+      max-width: 300px;
+      padding: 7px 13px;
+      color: #fff;
+      font-size: 12px;
+      line-height: 18px;
+      text-align: center;
+      background: var(--color-dark-1);
+      border-radius: var(--border-radius-1);
+      display: none;
+    }
+    &:hover {
+      .tooltip {
+        display: block;
+      }
+    }
+  }
+
+  .pricing-table-row {
+    .tooltip {
+      position: absolute;
+      top: calc(100% - 2px);
+      left: 30px;
+      z-index: 2;
+      display: none;
+      max-width: 300px;
+      padding: 6px 13px;
+      color: #fff;
+      font-size: 12px;
+      line-height: 18px;
+      background: var(--color-dark-1);
+      border-radius: var(--border-radius-1);
+      content: '';
+    }
+    &:hover {
+      .tooltip {
+        display: block;
+      }
+      .pricing-table-cell {
+        background: var(--color-light-11);
+      }
+    }
+  }
+}
+
+.pricing-faq-item {
+  border-top: 1px solid var(--color-light-6);
+}

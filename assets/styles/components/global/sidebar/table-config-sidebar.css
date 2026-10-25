@@ -1,0 +1,19 @@
+.table-config-sidebar {
+  .sidebar-menu-item {
+    .open-icon {
+      position: absolute;
+      right: 11px;
+    }
+    &:hover {
+      .dot-status {
+        display: none;
+      }
+      .open-icon {
+        display: none;
+      }
+      .drag-icon {
+        display: block;
+      }
+    }
+  }
+}

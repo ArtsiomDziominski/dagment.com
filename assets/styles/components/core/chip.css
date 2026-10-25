@@ -1,0 +1,30 @@
+.chip-component {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  font-size: 15px;
+  line-height: 18px;
+  white-space: nowrap;
+  border-radius: var(--border-radius-2);
+  cursor: default;
+  transition: var(--transition-default);
+  &.theme- {
+    &green {
+      color: var(--color-green-4);
+    }
+    &gray {
+      background: #f0f0f0;
+    }
+    &red {
+      color: var(--color-red-1);
+    }
+  }
+  &.success {
+    padding: 0;
+    color: var(--color-green-4);
+    font-size: var(--font-size-small);
+    line-height: 1;
+    background-color: transparent;
+  }
+}

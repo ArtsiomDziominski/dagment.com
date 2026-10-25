@@ -1,0 +1,10 @@
+.share-popup-component {
+  h3 {
+    margin: 0;
+    color: var(--color-dark-3);
+    font-size: var(--font-size-chip);
+  }
+  .input .flex .input-field input {
+    color: var(--color-gray-1);
+  }
+}

@@ -1,0 +1,20 @@
+export default {
+  contacts: ['le_contacts', 'contacts'],
+  events: ['le_events', 'events'],
+  documents: ['le_documents', 'documents'],
+  capital: ['le_shares', 'shares'],
+  members: ['le_members', 'members'],
+  'mergers-and-acquisitions': ['le_mergers_and_acquisitions', 'mergers_and_acquisitions'],
+  'balance-sheet': ['le_accounting', 'accounting'],
+  'real-estate': ['re_real_estate', 'real_estate'],
+  identifiers: ['le_identifiers', 'identifiers'],
+  taxes: ['le_taxes', 'taxes'],
+  facilities: ['le_facilities', 'facilities'],
+  licenses: ['le_permits', 'permits', 'license'],
+  branches: ['le_branches', 'branches'],
+  'bank-accounts': ['le_bank_accounts', 'bank_accounts'],
+  products: ['le_products_and_services', 'products_and_services'],
+  liabilities: ['le_liabilities', 'liabilities'],
+  contracts: ['le_transactions', 'transactions', 'contract'],
+  inspections: ['le_inspections_and_violations', 'inspections_and_violations', 'inspection']
+}

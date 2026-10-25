@@ -1,0 +1,896 @@
+{
+  "version": "1.0.0",
+  "meta": {
+    "title": "Companies",
+    "entity": "le_legal_entities",
+    "updatedAt": "2025-08-27"
+  },
+  "filters": [
+    {
+      "id": "le_le_address_component_names",
+      "title": "Addresses",
+      "tooltip": "Filter companies by address (e.g., registered, mailing, headquarters, etc.)",
+      "isOpenSelect": true,
+      "modifiers": [
+        "availability",
+        "accuracy",
+        "type"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of",
+        "accuracy": "exact",
+        "type": "locality_name"
+      },
+      "fields": [
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "tooltip": "Filter of locations",
+          "popup": {
+            "title": "Addresses",
+            "searchPlaceholder": "Search addresses",
+            "tableColumns": [
+              {
+                "id": "location",
+                "name": "Address"
+              },
+              {
+                "id": "_",
+                "name": ""
+              },
+              {
+                "id": "parent-location",
+                "name": "Parent address"
+              },
+              {
+                "id": "companies",
+                "name": "Companies",
+                "sortDefault": "desc"
+              }
+            ]
+          },
+          "tableColumns": [
+            {
+              "id": "location"
+            }
+          ],
+          "options": [
+            {
+              "id": "Miami",
+              "location": "Miami",
+              "parent-location": "",
+              "companies": "",
+              "total_records": "11"
+            },
+            {
+              "id": "Los Angeles",
+              "location": "Los Angeles",
+              "parent-location": "",
+              "companies": ""
+            },
+            {
+              "id": "San Francisco",
+              "location": "San Francisco",
+              "parent-location": "",
+              "companies": ""
+            },
+            {
+              "id": "Austin",
+              "location": "Austin",
+              "parent-location": "",
+              "companies": ""
+            },
+            {
+              "id": "New York",
+              "location": "New York",
+              "parent-location": "",
+              "companies": ""
+            }
+          ],
+          "optionsSource": {
+            "url": null,
+            "params": {},
+            "data": {
+              "params": {
+                "count": 1000
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "le_le_employees_number",
+      "title": "Headcount",
+      "tooltip": "Filter companies by number of employees",
+      "isOpenSelect": true,
+      "modifiers": [
+        "availability",
+        "is_current"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "fields": [
+        [
+          {
+            "id": ":from",
+            "type": "input",
+            "inputType": "number",
+            "label": "Min.",
+            "placeholder": "Min.",
+            "tooltip": "Minimum employees",
+            "validations": [
+              {
+                "type": "min",
+                "value": 0,
+                "message": "Must be ≥ 0"
+              }
+            ],
+            "conflictsWith": [
+              "value"
+            ]
+          },
+          {
+            "id": ":to",
+            "type": "input",
+            "inputType": "number",
+            "label": "Max.",
+            "placeholder": "Max.",
+            "tooltip": "Maximum employees",
+            "validations": [
+              {
+                "type": "min",
+                "value": 0,
+                "message": "Must be ≥ 0"
+              }
+            ],
+            "conflictsWith": [
+              "value"
+            ]
+          }
+        ],
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "label": "Headcount",
+          "tooltip": "Range headcount",
+          "tableColumns": [
+            {
+              "id": "count"
+            }
+          ],
+          "options": [
+            {
+              "id": "1",
+              "count": "1-10"
+            },
+            {
+              "id": "2",
+              "count": "11-20"
+            },
+            {
+              "id": "3",
+              "count": "21-50"
+            },
+            {
+              "id": "4",
+              "count": "51-100"
+            },
+            {
+              "id": "5",
+              "count": "101-200"
+            }
+          ],
+          "optionsSource": {
+            "url": null,
+            "params": {},
+            "data": {
+              "params": {
+                "count": 500
+              }
+            }
+          },
+          "countsEnabled": true,
+          "conflictsWith": [
+            ":from",
+            ":to"
+          ],
+          "popup": {
+            "title": "Headcount",
+            "isSearch": false,
+            "tableColumns": [
+              {
+                "id": "headcount",
+                "name": "Headcount",
+                "sortDefault": "desc"
+              },
+              {
+                "id": "_",
+                "name": ""
+              },
+              {
+                "id": "companies",
+                "name": "Companies"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "le_le_industries",
+      "title": "Industries",
+      "tooltip": "Filter companies by industry classification",
+      "isOpenSelect": true,
+      "modifiers": [
+        "availability"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "countsEnabled": true,
+      "fields": [
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "tableColumns": [
+            {
+              "id": "name"
+            }
+          ],
+          "options": [
+            {
+              "id": "16",
+              "name": "Road freight transportation"
+            },
+            {
+              "id": "181",
+              "name": "Roofing services"
+            },
+            {
+              "id": "55",
+              "name": "Real estate brokerage"
+            },
+            {
+              "id": "146",
+              "name": "Furniture retail"
+            },
+            {
+              "id": "119",
+              "name": "Attorney services"
+            }
+          ],
+          "optionsSource": {
+            "url": null,
+            "params": {},
+            "data": {
+              "params": {
+                "count": 500
+              }
+            }
+          },
+          "popup": {
+            "title": "Industries",
+            "searchPlaceholder": "Search industries",
+            "tableColumns": [
+              {
+                "id": "industry",
+                "name": "Industry"
+              },
+              {
+                "id": "_",
+                "name": ""
+              },
+              {
+                "id": "parent_industry",
+                "name": "Parent industry"
+              },
+              {
+                "id": "companies",
+                "name": "Companies",
+                "sortDefault": "desc"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "le_ac_accounting_line_values",
+      "type": "group",
+      "title": "Revenue",
+      "tooltip": "Filter companies by revenue",
+      "isOpenSelect": true,
+      "modifiers": [
+        "availability",
+        "currency",
+        "measure",
+        "accounting_line"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of",
+        "accounting_line": "5"
+      },
+      "fields": [
+        [
+          {
+            "id": ":from",
+            "type": "input",
+            "inputType": "number",
+            "label": "Min.",
+            "placeholder": "Min.",
+            "tooltip": "Minimum revenue",
+            "validations": [
+              {
+                "type": "min",
+                "value": 0,
+                "message": "Must be ≥ 0"
+              }
+            ]
+          },
+          {
+            "id": ":to",
+            "type": "input",
+            "inputType": "number",
+            "label": "Max.",
+            "placeholder": "Max.",
+            "tooltip": "Maximum revenue",
+            "validations": [
+              {
+                "type": "min",
+                "value": 0,
+                "message": "Must be ≥ 0"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "assets_bundle",
+      "type": "group",
+      "title": "Assets",
+      "tooltip": "Filter companies by assets",
+      "isOpenSelect": true,
+      "isMultiParams": true,
+      "modifiers": [
+        "availability"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "fields": [
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "optionsSource": null,
+          "tableColumns": [
+            {
+              "id": "name"
+            }
+          ],
+          "options": [
+            {
+              "id": "real_estate",
+              "name": "Real estate",
+              "param": "re_re_number_of_records"
+            },
+            {
+              "id": "vehicles",
+              "name": "Vehicles",
+              "param": "am_rt_number_of_records"
+            },
+            {
+              "id": "aircraft",
+              "name": "Aircraft",
+              "param": "ac_ac_number_of_records"
+            },
+            {
+              "id": "vessels",
+              "name": "Vessels",
+              "param": "ve_ve_number_of_records"
+            },
+            {
+              "id": "trademarks",
+              "name": "Trademarks",
+              "param": "ip_tm_number_of_records"
+            }
+          ],
+          "popup": {
+            "title": "Assets",
+            "isSearch": false,
+            "input": ["from", "to"],
+            "isFieldRecords": true,
+            "isFieldAvailability": false,
+            "tableColumns": [
+              {
+                "id": "asset",
+                "name": "Asset"
+              },
+              {
+                "id": "___",
+                "name": ""
+              },
+              {
+                "id": "_",
+                "name": ""
+              },
+              {
+                "id": "__",
+                "name": ""
+              }
+            ],
+            "options": [
+              {
+                "id": "real_estate",
+                "name": "Real estate",
+                "asset": "Real estate",
+                "param": "re_re_number_of_records"
+              },
+              {
+                "id": "vehicles",
+                "name": "Vehicles",
+                "asset": "Vehicles",
+                "param": "am_rt_number_of_records"
+              },
+              {
+                "id": "aircraft",
+                "name": "Aircraft",
+                "asset": "Aircraft",
+                "param": "ac_ac_number_of_records"
+              },
+              {
+                "id": "vessels",
+                "name": "Vessels",
+                "asset": "Vessels",
+                "param": "ve_ve_number_of_records"
+              },
+              {
+                "id": "trademarks",
+                "name": "Trademarks",
+                "asset": "Trademarks",
+                "param": "ip_tm_number_of_records"
+              },
+              {
+                "id": "patents",
+                "name": "Patents",
+                "asset": "Patents",
+                "param": "ip_pt_number_of_records"
+              },
+              {
+                "id": "industrial_designs",
+                "name": "Industrial designs",
+                "asset": "Industrial designs",
+                "param": "ip_id_number_of_records"
+              },
+              {
+                "id": "plant_varieties",
+                "name": "Plant varieties",
+                "asset": "Plant varieties",
+                "param": "ip_pv_number_of_records"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "le_ps_indicator_types",
+      "title": "Products & Services",
+      "tooltip": "Filter companies by products or services",
+      "modifiers": [
+        "availability"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "fields": [
+        {
+          "id": "value",
+          "label": "Products & Services",
+          "type": "multiselect",
+          "tooltip": "",
+          "placeholder": "Type",
+          "search": false,
+          "options": [
+            {
+              "id": "is_imported",
+              "name": "Imported",
+              "param": "le_ps_indicator_types"
+            },
+            {
+              "id": "is_exported",
+              "name": "Exported",
+              "param": "le_ps_indicator_types"
+            },
+            {
+              "id": "is_produced",
+              "name": "Produced",
+              "param": "le_ps_indicator_types"
+            }
+          ]
+        },
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "tooltip": "Filter of locations",
+          "param": "le_ps_products",
+          "popup": {
+            "title": "Locations",
+            "searchPlaceholder": "Search locations",
+            "params": "le_ps_indicator_types",
+            "tableColumns": [
+              {
+                "id": "location",
+                "name": "Location"
+              },
+              {
+                "id": "_",
+                "name": ""
+              },
+              {
+                "id": "parent-location",
+                "name": "Parent location"
+              },
+              {
+                "id": "companies",
+                "name": "Companies",
+                "sortDefault": "desc"
+              }
+            ]
+          },
+          "tableColumns": [
+            {
+              "id": "name"
+            }
+          ],
+          "options": [
+            {
+              "id": "10",
+              "name": "SaaS"
+            },
+            {
+              "id": "43",
+              "name": "Aluminium"
+            },
+            {
+              "id": "63",
+              "name": "Sheep milk cheese"
+            },
+            {
+              "id": "66",
+              "name": "Vegetables"
+            },
+            {
+              "id": "2",
+              "name": "Gasoline"
+            }
+          ],
+          "optionsSource": {
+            "url": null,
+            "params": {},
+            "data": {
+              "params": {
+                "count": 1000
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "-",
+      "title": "Transactions",
+      "tooltip": "Filter companies by transactions",
+      "modifiers": [
+        "availability"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "fields": []
+    },
+    {
+      "id": "le_ct_contact_types",
+      "title": "Contacts",
+      "tooltip": "Filter companies by available contact types",
+      "modifiers": [
+        "availability"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "fields": [
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "tooltip": "",
+          "param": "le_ct_contacts",
+          "popup": null,
+          "tableColumns": [
+            {
+              "id": "name"
+            }
+          ],
+          "options": [
+            {
+              "id": "email",
+              "type": "checkbox",
+              "name": "Email"
+            },
+            {
+              "id": "website",
+              "type": "checkbox",
+              "name": "Website"
+            },
+            {
+              "id": "phone",
+              "type": "checkbox",
+              "name": "Phone"
+            },
+            {
+              "id": "fax",
+              "type": "checkbox",
+              "name": "Fax"
+            }
+          ],
+          "optionsSource": null
+        }
+      ]
+    },
+    {
+      "id": "le_le_statuses",
+      "title": "Statuses",
+      "tooltip": "Filter companies by statuses",
+      "modifiers": [
+        "availability",
+        "is_current"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "fields": [
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "popup": {
+            "title": "",
+            "searchPlaceholder": "",
+            "tableColumns": [
+              {
+                "id": "status",
+                "name": "Status",
+                "sortDefault": "desc"
+              },
+              {
+                "id": "parent-status",
+                "name": "Parent status"
+              },
+              {
+                "id": "_",
+                "name": ""
+              },
+              {
+                "id": "companies",
+                "name": "Companies"
+              }
+            ]
+          },
+          "tableColumns": [
+            {
+              "id": "name"
+            }
+          ],
+          "options": [
+            {
+              "id": "1",
+              "name": "Active"
+            },
+            {
+              "id": "3",
+              "name": "Dissolved"
+            },
+            {
+              "id": "2",
+              "name": "Merged"
+            },
+            {
+              "id": "4",
+              "name": "Inactive"
+            },
+            {
+              "id": "5",
+              "name": "Converted"
+            }
+          ],
+          "optionsSource": {
+            "url": null,
+            "params": {},
+            "data": {
+              "params": {
+                "count": 1000
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "le_le_types",
+      "title": "Entity legal forms",
+      "tooltip": "Filter companies by entity legal forms (e.g., Corporation, LLC)",
+      "modifiers": [
+        "availability"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "fields": [
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "popup": {
+            "title": "Entity legal forms",
+            "searchPlaceholder": "Search entity legal forms",
+            "tableColumns": [
+              {
+                "id": "entity-legal-form",
+                "name": "Entity legal form"
+              },
+              {
+                "id": "_",
+                "name": ""
+              },
+              {
+                "id": "companies",
+                "name": "Companies",
+                "sortDefault": "desc"
+              }
+            ]
+          },
+          "tableColumns": [
+            {
+              "id": "name"
+            }
+          ],
+          "options": [
+            {
+              "id": "2",
+              "name": "Corporation"
+            },
+            {
+              "id": "1",
+              "name": "Limited Liability Company"
+            },
+            {
+              "id": "3",
+              "name": "Limited Partnership"
+            },
+            {
+              "id": "7",
+              "name": "Business trust"
+            },
+            {
+              "id": "11",
+              "name": "Cooperative"
+            }
+          ],
+          "optionsSource": {
+            "url": null,
+            "params": {},
+            "data": {
+              "params": {
+                "count": 1000
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "le_le_dates_full",
+      "title": "Incorporation dates",
+      "tooltip": "Filter companies by dates of incorporation",
+      "modifiers": [
+        "availability",
+        "is_current",
+        "type"
+      ],
+      "fixedModifiers": {
+        "type": "registration",
+        "availability": "is_any_of"
+      },
+      "fields": [
+        {
+          "id": ":from",
+          "type": "datepicker",
+          "label": "From",
+          "placeholder": "From"
+        },
+        {
+          "id": ":to",
+          "type": "datepicker",
+          "label": "To",
+          "placeholder": "To"
+        }
+      ]
+    },
+    {
+      "id": "le_le_registry_locations",
+      "title": "Jurisdictions",
+      "tooltip": "Filter companies by countries or states of registration",
+      "modifiers": [
+        "availability"
+      ],
+      "fixedModifiers": {
+        "availability": "is_any_of"
+      },
+      "fields": [
+        {
+          "id": "value",
+          "type": "field-checkbox-picker",
+          "popup": {
+            "title": "Jurisdictions",
+            "searchPlaceholder": "Search jurisdictions",
+            "tableColumns": [
+              {
+                "id": "jurisdiction",
+                "name": "Jurisdiction"
+              },
+              {
+                "id": "",
+                "name": ""
+              },
+              {
+                "id": "parent-jurisdiction",
+                "name": "Parent jurisdiction"
+              },
+              {
+                "id": "companies",
+                "name": "Companies",
+                "sortDefault": "desc"
+              }
+            ]
+          },
+          "tableColumns": [
+            {
+              "id": "name"
+            }
+          ],
+          "options": [
+            {
+              "id": "643",
+              "name": "California"
+            },
+            {
+              "id": "681",
+              "name": "Texas"
+            },
+            {
+              "id": "647",
+              "name": "Florida"
+            },
+            {
+              "id": "670",
+              "name": "New York"
+            },
+            {
+              "id": "684",
+              "name": "Virginia"
+            }
+          ],
+          "optionsSource": {
+            "url": null,
+            "params": {},
+            "data": {
+              "params": {
+                "count": 1000
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

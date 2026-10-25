@@ -1,0 +1,17 @@
+@font-face {
+  font-weight: 400 600;
+  font-family: 'RobotoFlex';
+  font-style: normal;
+  src:
+    url('../fonts/roboto-flex.woff2') format('woff2'),
+    url('../fonts/roboto-flex.woff') format('woff');
+}
+
+@font-face {
+  font-weight: 400;
+  font-family: 'Lucida';
+  font-style: normal;
+  src:
+    url('../fonts/lucida-console-regular.woff2') format('woff2'),
+    url('../fonts/lucida-console-regular.woff') format('woff');
+}

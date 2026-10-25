@@ -1,0 +1,49 @@
+.home-join-component {
+  padding-top: 120px;
+  padding-right: 30px;
+  padding-left: 30px;
+  color: #fff;
+  background: #494848;
+  h2 {
+    margin-bottom: 5px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 42px;
+    line-height: 1;
+    text-align: center;
+    @media (--sm) {
+      font-size: 28px;
+      line-height: 32px;
+    }
+  }
+  .text {
+    font-size: 20px;
+    line-height: 38px;
+  }
+  .button {
+    width: 250px;
+    height: 55px;
+    font-weight: 600;
+    font-size: 17px;
+    background: #50a05e;
+    &:hover {
+      background: #459052;
+    }
+  }
+  .image-container {
+    margin-top: 120px;
+    @media (--sm) {
+      margin-top: 80px;
+    }
+  }
+  img {
+    width: 100%;
+    max-width: calc(100% - 60px);
+    margin: 0 auto;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    @media (--media-3) {
+      max-width: none;
+    }
+  }
+}

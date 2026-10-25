@@ -1,0 +1,101 @@
+.home-grid-item-component {
+  --home-grid-item-bg: #fff;
+  --home-grid-item-bg-hover: rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  padding: 34px 26px 33px;
+  background: var(--home-grid-item-bg);
+  transition: var(--transition-default);
+  &:hover {
+    background: var(--home-grid-item-bg-hover);
+  }
+  &.theme {
+    &-1 {
+      --home-grid-item-bg: #f1f0ea;
+      --home-grid-item-bg-hover: #f5f2e6;
+    }
+    &-2 {
+      --home-grid-item-bg: #e5f3f1;
+      --home-grid-item-bg-hover: #defaf7;
+    }
+    &-3 {
+      --home-grid-item-bg: #f1f4ed;
+      --home-grid-item-bg-hover: #f2f8e9;
+    }
+    &-4 {
+      --home-grid-item-bg: #f6eee6;
+      --home-grid-item-bg-hover: #ffeede;
+    }
+    &-5 {
+      --home-grid-item-bg: #dde7ee;
+      --home-grid-item-bg-hover: #d5eaf7;
+    }
+    &-6 {
+      --home-grid-item-bg: #e4ebec;
+      --home-grid-item-bg-hover: #e0f0f1;
+    }
+    &-7 {
+      --home-grid-item-bg: #e7f1ec;
+      --home-grid-item-bg-hover: #e2f6ec;
+    }
+    &-8 {
+      --home-grid-item-bg: #ebedeb;
+      --home-grid-item-bg-hover: #eaefeb;
+    }
+    &-9 {
+      --home-grid-item-bg: #f4e5ef;
+      --home-grid-item-bg-hover: #fcddf1;
+    }
+    &-10 {
+      --home-grid-item-bg: #e7e2cc;
+      --home-grid-item-bg-hover: #f5ecbe;
+    }
+    &-11 {
+      --home-grid-item-bg: #ece5e1;
+      --home-grid-item-bg-hover: #f2e5dc;
+    }
+    &-12 {
+      --home-grid-item-bg: #f1e8eb;
+      --home-grid-item-bg-hover: #f6e4eb;
+    }
+    &-13 {
+      --home-grid-item-bg: #e1ecd2;
+      --home-grid-item-bg-hover: #e4f9c5;
+    }
+    &-14 {
+      --home-grid-item-bg: #ebe9f2;
+      --home-grid-item-bg-hover: #e8e4f7;
+    }
+  }
+  @media (--sm) {
+    padding: 20px;
+  }
+  .name {
+    margin-top: 32px;
+    margin-bottom: 8px;
+    font-size: 25px;
+    line-height: 33px;
+    @media (--xl) {
+      font-size: 18px;
+      line-height: 26px;
+    }
+    @media (--xs) {
+      margin-top: 20px;
+      font-size: 16px;
+      line-height: 22px;
+    }
+  }
+  .text {
+    font-size: 16px;
+    line-height: 24px;
+    min-height: 72px;
+    margin-bottom: 27px;
+    @media (--xs) {
+      font-size: 14px;
+      line-height: 20px;
+      margin-bottom: 20px;
+      min-height: 60px;
+    }
+  }
+}

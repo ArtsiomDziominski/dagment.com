@@ -1,0 +1,52 @@
+.icon-component {
+  --icon-size: 24px;
+  --icon-font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-gray-5);
+  width: var(--icon-size);
+  height: var(--icon-size);
+  .material-symbols-rounded {
+    line-height: 1;
+    font-variation-settings:
+      'FILL' 1,
+      'wght' 400,
+      'GRAD' 0,
+      'opsz' 20;
+  }
+  &.size {
+    &-8 {
+      --icon-size: 8px;
+      --icon-font-size: 10px;
+    }
+    &-12 {
+      --icon-size: 12px;
+      --icon-font-size: 14px;
+    }
+    &-16 {
+      --icon-size: 16px;
+      --icon-font-size: 19px;
+    }
+    &-18 {
+      --icon-size: 18px;
+      --icon-font-size: 21px;
+    }
+    &-20 {
+      --icon-size: 20px;
+      --icon-font-size: 20px;
+    }
+    &-24 {
+      --icon-size: 24px;
+      --icon-font-size: 24px;
+    }
+    &-32 {
+      --icon-size: 32px;
+      --icon-font-size: 36px;
+    }
+    &-50 {
+      --icon-size: 50px;
+      --icon-font-size: 56px;
+    }
+  }
+}

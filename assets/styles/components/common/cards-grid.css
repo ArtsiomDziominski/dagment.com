@@ -1,0 +1,27 @@
+.cards-grid-component {
+  @media (--xll) {
+    flex-wrap: wrap;
+  }
+  .card {
+    gap: 14px;
+    background: var(--color-white);
+    padding: 18px 20px 23px 20px;
+    max-width: 100%;
+    border-radius: var(--border-radius-3);
+    .label {
+      height: 40px;
+    }
+    .title {
+      white-space: nowrap;
+    }
+    .description {
+      color: #1f1f1f;
+    }
+  }
+  h2 {
+    letter-spacing: 0.8px;
+    @media (--sm) {
+      font-size: 23px;
+    }
+  }
+}

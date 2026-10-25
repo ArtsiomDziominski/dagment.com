@@ -1,0 +1,362 @@
+.vdp-datepicker {
+    position: relative;
+    font-size: 15px;
+    font-family: 'Roboto', sans-serif;
+
+    /* Material 3 color tokens */
+    --md-sys-color-primary: var(--color-blue-3);
+    --md-sys-color-primary-container: var(--color-blue-6);
+    --md-sys-color-on-primary: var(--color-white);
+    --md-sys-color-on-primary-container: var(--color-blue-7);
+    --md-sys-color-surface: var(--color-white);
+    --md-sys-color-surface-container: #fefefe;
+    --md-sys-color-surface-container-high: #f8f9fa;
+    --md-sys-color-on-surface: var(--color-dark-5);
+    --md-sys-color-on-surface-variant: var(--color-gray-1);
+    --md-sys-color-outline: var(--color-light-2);
+    --md-sys-color-outline-variant: var(--color-light-5);
+    --md-sys-color-state-layers-on-surface-opacity-008: rgba(31, 31, 31, 0.08);
+    --md-sys-color-state-layers-on-surface-opacity-012: rgba(31, 31, 31, 0.12);
+    --md-sys-color-state-layers-primary-opacity-012: rgba(25, 118, 210, 0.12);
+    --md-sys-color-state-layers-primary-opacity-016: rgba(25, 118, 210, 0.16);
+
+    /* Material 3 elevation */
+    --md-sys-elevation-level-1: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-level-2: 0px 2px 6px 2px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+    --md-sys-elevation-level-3: 0px 4px 8px 3px rgba(0, 0, 0, 0.15), 0px 1px 3px 0px rgba(0, 0, 0, 0.3);
+
+    /* Material 3 shape */
+    --md-sys-shape-corner-extra-small: 4px;
+    --md-sys-shape-corner-small: var(--border-radius-2);
+    --md-sys-shape-corner-medium: 14px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-extra-large: 28px;
+
+    /* Material 3 motion */
+    --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+    --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+    --md-sys-motion-duration-short-1: 100ms;
+    --md-sys-motion-duration-short-2: 200ms;
+    --md-sys-motion-duration-medium-1: 250ms;
+    --md-sys-motion-duration-medium-2: 400ms;
+    --md-sys-motion-duration-long-1: 500ms;
+    --md-sys-motion-duration-long-2: 700ms;
+
+    &.sticky-to-right {
+        .vdp-datepicker__calendar {
+            right: 0;
+        }
+    }
+
+    .vdp-datepicker__clear-button {
+        position: absolute;
+        top: 50%;
+        right: 8px;
+        height: 32px;
+        border-radius: var(--border-radius-2);
+        transform: translateY(-50%);
+        transition: background-color var(--md-sys-motion-duration-short-1) var(--md-sys-motion-easing-emphasized);
+
+        &:hover {
+            background-color: var(--md-sys-color-state-layers-on-surface-opacity-008);
+
+            i {
+                opacity: 0.7;
+            }
+        }
+
+        &:active {
+            background-color: var(--md-sys-color-state-layers-on-surface-opacity-012);
+        }
+
+        span {
+            display: block;
+            height: 100%;
+        }
+
+        i {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            color: var(--md-sys-color-on-surface-variant);
+            font-weight: 400;
+            font-style: normal;
+            transition: opacity var(--md-sys-motion-duration-short-1) var(--md-sys-motion-easing-emphasized);
+
+            span {
+                height: auto;
+                padding-bottom: 2px;
+                font-size: 20px;
+            }
+        }
+    }
+
+    input {
+        width: 100%;
+        height: 56px;
+        padding: 16px 12px;
+        color: var(--md-sys-color-on-surface);
+        font-size: 14px;
+        background-color: var(--md-sys-color-surface);
+        border: 1px solid var(--color-gray-1);
+        border-radius: var(--border-radius-2);
+        outline: none;
+        transition: all var(--md-sys-motion-duration-short-1) var(--md-sys-motion-easing-emphasized);
+
+        &:hover {
+            border-color: var(--md-sys-color-on-surface);
+
+            &::placeholder {
+                color: var(--color-dark-4);
+            }
+        }
+
+        &:focus {
+            padding: 15px 11px;
+            border-color: var(--color-blue-7);
+            border-width: 3px;
+        }
+
+        &::placeholder {
+            color: var(--color-gray-5);
+            font-size: 14px;
+            letter-spacing: 0.1px;
+        }
+    }
+
+    .vdp-datepicker__calendar {
+        position: absolute;
+        top: calc(100% + 8px);
+        z-index: 9999;
+        display: block;
+        width: 220px;
+        overflow: hidden;
+        background: var(--md-sys-color-surface);
+        border: none;
+        border-radius: var(--border-radius-2);
+        box-shadow: var(--md-sys-elevation-level-3);
+        transition: box-shadow var(--md-sys-motion-duration-short-1) var(--md-sys-motion-easing-emphasized);
+
+        &:hover {
+            box-shadow: var(--md-sys-elevation-level-2);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px;
+            background: var(--md-sys-color-surface);
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+
+            span {
+                flex: 1;
+                color: var(--md-sys-color-on-surface);
+                font-weight: 400;
+                font-size: 14px;
+                text-align: center;
+                white-space: nowrap;
+            }
+
+            .prev,
+            .next {
+                position: relative;
+                width: 32px;
+                height: 32px;
+                margin: 0 2px;
+                color: var(--md-sys-color-on-surface-variant);
+                font-size: 18px;
+                background: transparent;
+                border: none;
+                border-radius: var(--border-radius-2);
+                cursor: pointer;
+                transition: all var(--md-sys-motion-duration-short-1) var(--md-sys-motion-easing-emphasized);
+
+                &::after {
+                    content: none;
+                }
+
+                &::before {
+                    position: absolute;
+                    top: 50%;
+                    left: 50%;
+                    width: 16px;
+                    height: 16px;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-size: 16px 16px;
+                    transform: translate(-50%, -50%);
+                    content: '';
+                }
+
+                &:hover {
+                    color: var(--md-sys-color-on-surface);
+                    background-color: var(--md-sys-color-state-layers-on-surface-opacity-008);
+                }
+
+                &:active {
+                    background-color: var(--md-sys-color-state-layers-on-surface-opacity-012);
+                }
+
+                &.disabled {
+                    color: var(--md-sys-color-outline-variant) !important;
+                    cursor: default !important;
+                    opacity: 0.3;
+
+                    &:hover {
+                        background-color: transparent;
+                    }
+                }
+            }
+
+            .prev::before {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' viewBox='0 -960 960 960' width='24' fill='currentColor'%3E%3Cpath d='M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z'/%3E%3C/svg%3E");
+            }
+
+            .next::before {
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='24' viewBox='0 -960 960 960' width='24' fill='currentColor'%3E%3Cpath d='M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z'/%3E%3C/svg%3E");
+                transform: translate(-50%, -50%) rotate(180deg);
+            }
+        }
+
+        div {
+            margin: 0 6px;
+            padding-bottom: 6px;
+        }
+
+        .disabled {
+            color: var(--md-sys-color-outline-variant) !important;
+            cursor: default !important;
+        }
+
+        .flex-rtl {
+            display: flex;
+            flex-wrap: wrap;
+            width: inherit;
+            padding: 6px 12px 12px;
+        }
+
+        .cell {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 27px;
+            height: 27px;
+            margin: 1px;
+            color: var(--md-sys-color-on-surface);
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 24px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: var(--border-radius-2);
+            cursor: pointer;
+            transition: all var(--md-sys-motion-duration-short-1) var(--md-sys-motion-easing-emphasized);
+
+            &:hover:not(.disabled):not(.day-header):not(.blank) {
+                background-color: var(--md-sys-color-state-layers-on-surface-opacity-008);
+            }
+
+            &:active:not(.disabled):not(.day-header):not(.blank) {
+                background-color: var(--md-sys-color-state-layers-on-surface-opacity-012);
+            }
+
+            &.selected {
+                color: var(--md-sys-color-on-primary);
+                font-weight: 500;
+                background: var(--md-sys-color-primary);
+
+                &:hover {
+                    background: var(--md-sys-color-primary);
+                    box-shadow: 0px 1px 3px 1px rgba(0, 0, 0, 0.15), 0px 1px 2px 0px rgba(0, 0, 0, 0.3);
+                }
+
+                &.highlighted {
+                    background: var(--md-sys-color-primary);
+                }
+            }
+
+            &.highlighted {
+                color: var(--md-sys-color-primary);
+                font-weight: 500;
+                background-color: var(--md-sys-color-state-layers-primary-opacity-012);
+
+                &.disabled {
+                    color: var(--md-sys-color-outline-variant);
+                    background-color: transparent;
+                }
+            }
+
+            &.grey {
+                color: var(--md-sys-color-on-surface-variant);
+
+                &:hover {
+                    background-color: var(--md-sys-color-state-layers-on-surface-opacity-008);
+                }
+            }
+
+            &.day-header {
+                width: 27px;
+                height: 27px;
+                margin: 1px;
+                color: var(--md-sys-color-primary);
+                font-weight: 500;
+                font-size: 10px;
+                cursor: inherit;
+
+                &:hover {
+                    background: transparent;
+                }
+            }
+
+            &.blank {
+                cursor: default;
+
+                &:hover {
+                    background: transparent;
+                }
+            }
+        }
+
+        .month,
+        .year {
+            width: 22%;
+        }
+
+        .cell:not(.blank):not(.disabled) {
+            &.day,
+            &.month,
+            &.year {
+                cursor: pointer;
+
+                &:hover {
+                    background-color: var(--md-sys-color-state-layers-on-surface-opacity-008);
+                }
+
+                &:active {
+                    background-color: var(--md-sys-color-state-layers-on-surface-opacity-012);
+                }
+            }
+        }
+    }
+
+    .vdp-datepicker__calendar {
+        .vdp-datepicker__clear-button,
+        .vdp-datepicker__calendar-button {
+            font-style: normal;
+            cursor: pointer;
+
+            &.disabled {
+                color: var(--md-sys-color-outline-variant) !important;
+                cursor: default !important;
+            }
+        }
+    }
+}
+

@@ -1,0 +1,7 @@
+User-agent: *
+
+Disallow: */account/
+Disallow: */dashboard/
+
+Host: https://dagment.com/
+Sitemap: https://dagment.com/sitemap.xml

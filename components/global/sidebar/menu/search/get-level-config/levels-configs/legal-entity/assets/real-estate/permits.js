@@ -1,0 +1,21 @@
+export default {
+  addresses: ['section'],
+  amount: ['section'],
+  authoritiesShort: ['section', { type: 'permit' }],
+  Categories: ['valueSelect', 're_pm_categories', 'categories', 'Categories'],
+  Classes: ['valueSelect', 're_pm_classes', 'classes', 'Classes'],
+  dataSource: ['section'],
+  dates: ['section'],
+  documents: ['section'],
+  events: ['section'],
+  features: ['section'],
+  identifiers: ['section'],
+  numberOfRecords: ['section'],
+  participants: ['section'],
+  productsAndServices: ['section'],
+  specifications: ['section'],
+  statuses: ['section'],
+  types: ['section', { type: 'permit_types' }],
+  'Use types': ['valueSelect', 're_pm_use_types', 'use_types', 'Use types'],
+  'Work types': ['valueSelect', 're_pm_work_types', 'work_types', 'Work types']
+}

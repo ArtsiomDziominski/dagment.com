@@ -1,0 +1,94 @@
+.our-unrivaled-data-component {
+  padding: 95px 30px 40px;
+  @media (--media-3) {
+    padding: 60px 10px;
+  }
+  @media (--sm) {
+    padding: 40px 0px 0px 0px;
+  }
+  .table-container {
+    border-radius: 16px;
+    overflow: hidden;
+    width: 100%;
+    overflow: auto;
+    background: #ffffff;
+  }
+  table {
+    width: 100%;
+    thead {
+      height: 67px;
+    }
+    td,
+    th {
+      padding: 0 22px;
+      white-space: nowrap;
+    }
+    td:last-child {
+      padding-left: 28px;
+    }
+    tr {
+      height: 48px;
+    }
+    thead th {
+      color: var(--color-gray-5);
+      font-weight: 700;
+      font-size: 14px;
+      text-align: left;
+      padding-top: 25px;
+    }
+    tbody tr {
+      color: var(--color-gray-2);
+      font-size: 14px;
+      border-top: 1px solid #eaeaea;
+      cursor: pointer;
+      transition: var(--transition-default);
+      &:hover {
+        background: var(--color-light-11);
+        .rect-buttons {
+          opacity: 1;
+        }
+        .icon {
+          color: #3a3838;
+        }
+      }
+    }
+  }
+  .icon {
+    margin-right: 25px;
+    color: #aeaeae;
+    font-size: 16px;
+    transition: var(--transition-default);
+  }
+  .rect-buttons {
+    opacity: 0;
+  }
+  .home-svg-flag {
+    flex-shrink: 0;
+    width: 16px;
+    height: 18px;
+    margin-right: 8px;
+  }
+  table td:nth-child(1),
+  table th:nth-child(1) {
+    width: 49%;
+  }
+  table td:nth-child(2),
+  table th:nth-child(2),
+  table td:nth-child(3),
+  table th:nth-child(3) {
+    width: 15%;
+  }
+  table tr:nth-child(1) td:nth-child(3),
+  table tr:nth-child(3) td:nth-child(3),
+  table tr:nth-child(4) td:nth-child(3),
+  table tr:nth-child(5) td:nth-child(3) {
+    color: var(--color-green-7);
+  }
+  table td:nth-child(4),
+  table th:nth-child(4) {
+    width: 14%;
+  }
+  .table-link {
+    padding: 22px 20px 30px 20px;
+  }
+}

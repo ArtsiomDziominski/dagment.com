@@ -1,0 +1,82 @@
+.dashboard-tracking-component {
+  .icon {
+    display: block;
+    width: 10px;
+    height: auto;
+    margin-right: 10px;
+  }
+  .row {
+    padding: 0 30px;
+    .title {
+      margin-bottom: 30px;
+    }
+    h4 {
+      color: var(--color-dark-3);
+      font-size: var(--font-size-default-xs);
+      line-height: 1;
+    }
+    .field {
+      width: calc(100% / 3 - 20px);
+      margin-bottom: 30px;
+      &:nth-child(3n + 2) {
+        margin: 0 30px;
+        margin-bottom: 30px;
+      }
+      .field-title {
+        height: 22px;
+        margin-bottom: 2px;
+        font-size: var(--font-size-chip);
+        line-height: 1;
+      }
+      .flex {
+        height: 100%;
+      }
+    }
+  }
+  .table-row {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    padding-left: 30px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    &:last-of-type {
+      border-bottom: none;
+    }
+    transition: var(--transition-default);
+    &:hover {
+      background-color: var(--color-light-9)
+    }
+  }
+  .th-row {
+    height: 50px;
+    padding-left: 30px;
+    color: var(--color-gray-1);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-extra-small);
+    white-space: nowrap;
+    text-transform: uppercase;
+  }
+  .expand-btn,
+  .delete-btn {
+    margin-left: auto;
+    cursor: pointer;
+    transition: 300ms;
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+  .expand-btn {
+    color: var(--color-green-4);
+    &.disabled {
+      cursor: default;
+      opacity: 0.5;
+      &:hover {
+        opacity: 0.5;
+      }
+    }
+  }
+  .delete-btn {
+    color: var(--color-red-1);
+  }
+}

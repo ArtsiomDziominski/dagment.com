@@ -1,0 +1,46 @@
+.switch-component {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+
+  &.active {
+    .track {
+      padding: 0 2px;
+      background: var(--color-blue-6);
+      border-color: var(--color-blue-6);
+      &:after {
+        width: 24px;
+        height: 24px;
+        background-color: var(--color-blue-7);
+        transform: translateX(20px);
+      }
+    }
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .track {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 52px;
+    height: 32px;
+    padding: 0 6px;
+    background: var(--color-light-1);
+    border: 2px solid var(--color-gray-3);
+    border-radius: 100px;
+    transition: background-color var(--transition-default) border-color var(--transition-default);
+    &:after {
+      width: 16px;
+      height: 16px;
+      background-color: var(--color-gray-3);
+      border-radius: 50%;
+      /* transform: translateX(0); */
+      transition: var(--transition-default);
+      content: '';
+    }
+  }
+}

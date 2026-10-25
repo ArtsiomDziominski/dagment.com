@@ -1,0 +1,23 @@
+// prettier-ignore
+export default [
+  ['Basic business profile', true, true, true, 'Basic business data (legal name, addresses, company number, etc.), along with up to five secondary records such as transactions, assets, and permits.'],
+  ['Complete business profile', '-', true, true, 'Basic business data (legal name, addresses, company number, etc.), along with all secondary records such as transactions, assets, and permits.'],
+  ['Basic search filters', true, true, true, 'A basic set of filters for entity search.'],
+  ['Advanced search filters', '-', true, true, 'A complete set of filters for entity search.'],
+  ['Tracking entity updates', true, true, true, 'Tracking entity updates in the Dagment database based on specified parameters.'],
+  ['Monitoring new entities', true, true, true, 'Monitoring new entities in the Dagment database based on specified parameters.'],
+  ['Tracking report records', 50, 1000, 'Custom', 'The number of records in reports, such as the new entity tracking report.'],
+  ['Bulk search', '-', true, true, 'Entity search with multiple values in filters.'],
+  ['Bulk search value limit', 1, 50, 100, 'The number of values in a single search filter field.'],
+  ['Records to view', 50, 1000, 'Custom', 'The number of records viewable on record list pages, such as search and lists.'],
+  ['Records to select', 50, 10000, 'Custom', 'The number of records that can be selected on record list pages, such as search and lists.'],
+  ['Lists', 5, 50, 5000, 'The number of entity lists that can be created and managed.'],
+  ['Sanction list records', 50, 10000, 'Custom', 'The number of records in the sanctioned companies list.'],
+  ['Bulk data export', true, true, true, 'Bulk export of records to XLSX, CSV, JSON, and XML files.'],
+  ['Records to export', 50, 10000, 'Custom', 'The number of records available for one-time export on record list pages, such as search and lists.'],
+  ['Export to PDF', '-', true, true, 'Export business profile to PDF.'],
+  ['Table display settings', '-', true, true, 'Saving table display settings on record list pages, such as search and lists.'],
+  ['Saving filter sets', '-', true, true, 'Saving filter sets on record list pages, such as search and lists.'],
+  ['Data requests', '-', '-', true, 'Request custom business data.'],
+  ['API', '-', true, true, 'Access to data and process automation via API.'],
+]

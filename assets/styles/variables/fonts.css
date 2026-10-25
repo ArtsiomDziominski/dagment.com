@@ -1,0 +1,30 @@
+:root {
+  --font-family-primary: 'RobotoFlex', Arial, Helvetica, sans-serif;
+
+  --font-size-extra-small: 12px;
+  --font-size-chip: 13px;
+  --font-size-small: 14px;
+
+  --font-size-default-xs: 15px;
+
+  --font-size-default: 16px;
+  --line-height-default: 24px;
+
+  --font-size-default-xl: 17px;
+
+  --font-size-middle: 20px;
+  --line-height-middle: 26px;
+
+  --font-size-normal: 24px;
+  --line-height-normal: 32px;
+
+  --font-size-subtitle: 30px;
+  --line-height-subtitle: 34px;
+
+  --font-size-title: 34px;
+  --line-height-title: 40px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+}

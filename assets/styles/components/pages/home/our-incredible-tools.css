@@ -1,0 +1,14 @@
+.our-incredible-tools-component {
+  padding-top: 85px;
+  display: flex;
+  flex-direction: column;
+  gap: 93px;
+  @media (--media-3) {
+    padding-top: 65px;
+    gap: 73px;
+  }
+  @media (--sm) {
+    padding-top: 45px;
+    gap: 53px;
+  }
+}

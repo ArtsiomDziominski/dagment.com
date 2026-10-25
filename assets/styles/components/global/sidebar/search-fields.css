@@ -1,0 +1,22 @@
+.search-filters-fields-component {
+    /* width: 300px; */
+    /* padding: 20px 30px; */
+    padding: 0 20px;
+    /* .field {
+      margin-top: 20px;
+    } */
+
+    .search-filters-fields-component-wrapper {
+        padding: 10px 0;
+    }
+
+    .col {
+        /*width: calc(50% - 5px);*/
+    }
+
+    .search-filters-fields-component-row {
+        display: flex;
+        flex-direction: row;
+        gap: 6px;
+    }
+}

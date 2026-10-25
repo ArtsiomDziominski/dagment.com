@@ -1,0 +1,102 @@
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100vw);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes slide-reverse {
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes placeHolderShimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
+
+.overlay-enter-active,
+.overlay-leave-active {
+  transition: opacity 0.5s;
+}
+
+.overlay-enter,
+.overlay-leave-to {
+  opacity: 0;
+}
+
+.fade-drop-enter-active,
+.fade-drop-leave-active {
+  transition: opacity 0.5s;
+}
+.fade-drop-enter,
+.fade-drop-leave-to {
+  opacity: 0;
+}
+.fade-enter-active,
+.fade-leave-active {
+  transition: 300ms ease;
+}
+.fade-leave-active {
+  transition-delay: 0.3s;
+}
+.fade-enter,
+.fade-leave-to {
+  opacity: 0;
+}
+.menu-enter-active {
+  animation: slide 0.5s;
+}
+.menu-leave-active {
+  animation: slide 0.5s reverse;
+}
+
+.menu-reverse-enter-active {
+  animation: slide-reverse 0.5s;
+}
+.menu-reverse-leave-active {
+  animation: slide-reverse 0.5s reverse;
+}
+
+.notice-enter-active {
+  transition: 500ms ease;
+}
+.notice-leave-active {
+  transition: 500ms ease-out;
+}
+
+.notice-enter,
+.notice-leave-to {
+  transform: translate3d(0, -200%, 0);
+  opacity: 0;
+}
+
+.fade-slide-enter-active {
+  transition: all 0.5s ease;
+}
+.fade-slide-leave-active {
+  transition: all var(--transition-long);
+}
+.fade-slide-enter,
+.fade-slide-leave-to {
+  transform: translateX(-10px);
+  opacity: 0;
+}

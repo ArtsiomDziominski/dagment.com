@@ -20,7 +20,8 @@ export default defineNuxtConfig({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       // { property: 'og:title', name: 'title', content: 'Dagment.com' },
       { property: 'og:type', name: 'og:type', content: 'website' },
-      { property: 'og:site_name', name: 'og:site_name', content: 'Dagment' }
+      { property: 'og:site_name', name: 'og:site_name', content: 'Dagment' },
+      { name: 'google-site-verification', content: 'mLP4PO94foW0qo05aCFUj1Yf4pFFI7Z22WanB2o1cs0' }
     ],
     link: [
       // { rel: 'icon', type: 'image/png', href: '/favicon.png' },

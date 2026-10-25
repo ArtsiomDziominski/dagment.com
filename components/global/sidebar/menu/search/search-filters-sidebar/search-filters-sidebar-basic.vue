@@ -3,7 +3,34 @@
     .flex.column(
       v-for="item in filtersSchema"
       :key="item.id"
-    ) {{ item.id }}
+    )
+      .sidebar-menu-item.flex.j-between(
+        v-tooltip="item.tooltip"
+        @click="toggleSection(item)"
+      )
+        div.flex.a-center {{ item.title }}
+        vIcon(:name="openSections[item.id] ? 'keyboard_arrow_down' : 'keyboard_arrow_up'" size="12")
+
+      #datepicker.search-filters-fields-component.flex.column.gap-16.w-100(v-if="openSections[item.id]")
+        div.search-filters-fields-component-wrapper
+          div(v-for="(field, index) in item.fields" :key="`${item.id}-${index}-${field.id}`")
+            div.search-filters-fields-component-row(v-if="Array.isArray(field)")
+              SearchFiltersSidebarBasicField(
+                v-for="(fieldRow, rowIndex) in field"
+                :key="`${item.id}-${index}-row-${rowIndex}-${fieldRow.id}`"
+                :value="getValueBasicField({ field: fieldRow, item })"
+                :field="fieldRow"
+                :config="item"
+                :isFieldDisabled="checkFieldDisabled(item, fieldRow)"
+                @input="setFilter(item, fieldRow, $event)")
+            SearchFiltersSidebarBasicField(
+              v-else
+              :key="`${item.id}-${index}-${field.id}`"
+              :value="getValueBasicField({ field, item })"
+              :field="field"
+              :config="item"
+              :isFieldDisabled="checkFieldDisabled(item, field)"
+              @input="setFilter(item, field, $event)")
 </template>
 
 <script>

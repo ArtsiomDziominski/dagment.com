@@ -1,5 +1,157 @@
 <template lang="pug">
-  div.advanced-field {{ field }}
+  div.advanced-field
+    // Select field
+    vSelect(
+      v-if="field.type === 'select'"
+      v-tooltip="field.tooltip"
+      :value="getFieldValue(field) || []"
+      :options="computedOptions"
+      :placeholder='field.placeholder'
+      :disabled="isFieldDisabled || loadingOptions"
+      :single="!field.multiple"
+      :hasSearchInput="field.isSearch"
+      :selected="field.multiple ? null : getFieldValue(field) ? computedOptions.findIndex(c => c.id === getFieldValue(field).id) : field.preSelection"
+      typeReturn="object"
+      @input="inputSelect($event)"
+    )
+
+    // Input field
+    vInput(
+      v-else-if="field.type === 'input'"
+      :value="value"
+      key="vInput"
+      :placeholder="field.placeholder"
+      :disabled="isFieldDisabled"
+      :prependInner="field.prependInner"
+      :type="field.inputType || 'text'"
+      clearable
+      @input="handleInput"
+    )
+
+    // Checkbox field with sub-filters
+    div.h-40.flex.a-center.ml--15.w-content.fz-14.ws-nowrap.pr-10.text-ellipsis.overflow-hidden.flex-1(
+      v-else-if="field.type === 'availability'"
+      :style="'cursor: ' + (isFieldDisabled ? '' : 'pointer')"
+      @click.stop="toggleSubFilters"
+    )
+      md-checkbox.tracking-checkbox.flex-shrink-0(
+        :checked="value"
+        :disabled="isFieldDisabled"
+        :style="'min-width: 18px; user-select: none;'"
+        touch-target="wrapper"
+        @click.stop.prevent="preventCheckboxToggle"
+      )
+      span.text-ellipsis.overflow-hidden(
+        v-tooltip="field.tooltip"
+        :class="{ 'opacity-50': isFieldDisabled }"
+        @click.stop="toggleSubFilters"
+      ) {{ field.label }}
+
+    // Sub-filters for checkbox and availability - displayed below
+    .sub-filters(
+      v-if="showSubFilters"
+    )
+      div(v-for="subField in field.subFilters" :key="subField.id")
+        // If subField is an array, display fields in a row
+        .sub-filters-row.flex.gap-8(
+          v-if="Array.isArray(subField)"
+        )
+          SearchFiltersSidebarAdvancedField(
+            v-for="subFieldRow in subField"
+            :key="subFieldRow.type"
+            :value="getSubFieldValue(subFieldRow)"
+            :field="subFieldRow"
+            :config="config"
+            :entityType="entityType"
+            :breadcrumbs="breadcrumbs"
+            :isFieldDisabled="subFieldRow.excludeFromOtherAvailability ? checkSubFieldDisabled(subFieldRow) : isFieldDisabled"
+            :filterSelected="filterSelected"
+            :availability="availability"
+            @input="setSubFilter(subFieldRow, $event)"
+          )
+        // If subField is an object, display as usual
+        SearchFiltersSidebarAdvancedField(
+          v-else
+          :value="getSubFieldValue(subField)"
+          :field="subField"
+          :config="config"
+          :entityType="entityType"
+          :breadcrumbs="breadcrumbs"
+          :isFieldDisabled="subField.excludeFromOtherAvailability ? checkSubFieldDisabled(subField) : isFieldDisabled"
+          :filterSelected="filterSelected"
+          :availability="availability"
+          @input="setSubFilter(subField, $event)"
+        )
+
+    // Date range field
+    .flex.j-between.mb-10(
+      v-else-if="field.type === 'daterange'"
+    )
+      .field-label.mb-8.fz-14.fw-600 {{ field.label }}
+      .date-range-options.mb-12
+        .date-option.flex.a-center.gap-8.mb-4(
+          v-for="option in field.options"
+          :key="option.label"
+          @click="selectDateRange(option.value)"
+        )
+          md-radio(
+            :checked="isDateRangeSelected(option.value)"
+            :disabled="isFieldDisabled"
+          )
+          span.fz-12 {{ option.label }}
+
+      // Custom date range inputs
+      .custom-date-range.flex.gap-8
+        client-only
+          vDatepicker.col(
+            :value="getCustomDateFrom()"
+            placeholder="From"
+            :disabled="isFieldDisabled"
+            @input="setCustomDateFrom"
+          )
+        client-only
+          vDatepicker.col(
+            :value="getCustomDateTo()"
+            placeholder="To"
+            :disabled="isFieldDisabled"
+            @input="setCustomDateTo"
+          )
+
+    DatepickerWithSelect(
+      v-else-if="field.type === 'datepickerSelect'"
+      :value="filterSelectedAvailability || {}"
+      :field="field"
+      :isFieldDisabled="isFieldDisabled"
+      @input="inputDatepickerWithSelect"
+      )
+
+    client-only(
+      v-else-if="field.type === 'datepicker'"
+    )
+      .datepicker-wrapper
+        vDatepicker(
+          :value="value"
+          :placeholder="field.placeholder || field.label"
+          :disabled="isFieldDisabled"
+          :format="field?.format?.format || 'yyyy-MM-dd'"
+          :minimumView="field?.format?.minimumView || 'day'"
+          :clear-button="true"
+          @input="inputDate($event, field?.format)"
+        )
+
+    // Component field
+    div(v-else-if="field.type === 'component'")
+      component(
+        v-if="importComponent(field.component)"
+        v-bind="field.props"
+        :value="value"
+        :is="importComponent(field.component)"
+        :disabled="isFieldDisabled"
+        @input="inputComponent"
+        @click="handleComponentEvent('onClick')"
+        @open="handleComponentEvent('onOpen')"
+        @render="handleComponentEvent('onRender')"
+      )
 </template>
 
 <script>

@@ -44,7 +44,7 @@
 
     //template(v-else)
     SearchFiltersSidebarBasic(v-if="!isAdvanced" :entityType="entityType" @change="$emit('change')")
-    div(v-else)
+    SearchFiltersSidebarAdvanced(v-else :entityType="entityType" @change="$emit('change')")
 </template>
 
 <script>

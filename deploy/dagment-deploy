@@ -30,7 +30,20 @@ chmod -R g+rX,o-rwx "$release"
 
 ln -sfn "$release" "$base/current.next"
 mv -Tf "$base/current.next" "$current"
-systemctl restart dagment-new.service
+
+rollback() {
+  if [[ -n "$previous" ]]; then
+    ln -sfn "$previous" "$base/current.rollback"
+    mv -Tf "$base/current.rollback" "$current"
+    systemctl restart dagment-new.service || true
+  fi
+}
+
+if ! systemctl restart dagment-new.service; then
+  echo "New release failed to start; restoring the previous release" >&2
+  rollback
+  exit 1
+fi
 
 for attempt in $(seq 1 30); do
   if curl --fail --silent http://127.0.0.1:3000/en-us/ >/dev/null; then
@@ -42,9 +55,5 @@ for attempt in $(seq 1 30); do
 done
 
 echo "New release did not become healthy; restoring the previous release" >&2
-if [[ -n "$previous" ]]; then
-  ln -sfn "$previous" "$base/current.rollback"
-  mv -Tf "$base/current.rollback" "$current"
-  systemctl restart dagment-new.service
-fi
+rollback
 exit 1

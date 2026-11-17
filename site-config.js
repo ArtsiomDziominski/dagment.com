@@ -1,9 +1,9 @@
 export default {
-  URL: process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://dagment.com',
-  DOMAIN: 'dagment.com',
+  URL: process.env.NODE_ENV === 'development' ? 'http://localhost:3000' : 'https://dagment-new.com',
+  DOMAIN: 'dagment-new.com',
   API_DOMAIN_PATH: 'dagment.com',
   SITE_TITLE: 'Dagment.com',
-  SITE_URL: 'https://dagment.com',
+  SITE_URL: 'https://dagment-new.com',
   API_URL: 'https://api.dagment.com',
   USER_API_URL: 'https://api.dagment.com',
   SITE_ID: '1',

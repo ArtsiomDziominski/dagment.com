@@ -1,7 +1,6 @@
 User-agent: *
 
-Disallow: */account/
-Disallow: */dashboard/
+Disallow: /en-us/account/
+Disallow: /en-us/dashboard/
 
-Host: https://dagment.com/
-Sitemap: https://dagment.com/sitemap.xml
+Sitemap: https://dagment-new.com/sitemap.xml

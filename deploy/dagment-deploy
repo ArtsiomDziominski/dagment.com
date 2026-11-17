@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+release_id="${1:-}"
+if [[ ! "$release_id" =~ ^[0-9a-f]{40}$ ]]; then
+  echo "Expected a full Git commit SHA" >&2
+  exit 2
+fi
+
+base=/var/www/dagment-ci
+incoming="$base/incoming/$release_id.tar.gz"
+release="$base/releases/$release_id"
+current="$base/current"
+
+if [[ ! -f "$incoming" ]]; then
+  echo "Release archive not found: $incoming" >&2
+  exit 1
+fi
+
+previous=""
+if [[ -L "$current" ]]; then
+  previous="$(readlink -f "$current" || true)"
+fi
+
+rm -rf -- "$release"
+install -d -o dagment-deploy -g www-data -m 2750 "$release"
+runuser -u dagment-deploy -- tar --no-same-owner -xzf "$incoming" -C "$release"
+runuser -u dagment-deploy -- env npm_config_cache=/home/dagment-deploy/.npm npm ci --prefix "$release" --no-audit --no-fund
+chmod -R g+rX,o-rwx "$release"
+
+ln -sfn "$release" "$base/current.next"
+mv -Tf "$base/current.next" "$current"
+systemctl restart dagment-new.service
+
+for attempt in $(seq 1 30); do
+  if curl --fail --silent http://127.0.0.1:3000/en-us/ >/dev/null; then
+    rm -f -- "$incoming"
+    echo "Activated release $release_id"
+    exit 0
+  fi
+  sleep 2
+done
+
+echo "New release did not become healthy; restoring the previous release" >&2
+if [[ -n "$previous" ]]; then
+  ln -sfn "$previous" "$base/current.rollback"
+  mv -Tf "$base/current.rollback" "$current"
+  systemctl restart dagment-new.service
+fi
+exit 1

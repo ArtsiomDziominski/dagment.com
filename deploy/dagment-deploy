@@ -41,6 +41,7 @@ rollback() {
 
 if ! systemctl restart dagment-new.service; then
   echo "New release failed to start; restoring the previous release" >&2
+  journalctl -u dagment-new.service --since "2 minutes ago" --no-pager -n 80 >&2 || true
   rollback
   exit 1
 fi
@@ -55,5 +56,6 @@ for attempt in $(seq 1 30); do
 done
 
 echo "New release did not become healthy; restoring the previous release" >&2
+journalctl -u dagment-new.service --since "2 minutes ago" --no-pager -n 80 >&2 || true
 rollback
 exit 1

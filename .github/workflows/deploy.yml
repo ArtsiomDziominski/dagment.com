@@ -34,10 +34,10 @@ jobs:
 
       - name: Package release
         run: >-
+          test -f .nuxt/dist/server/server.js &&
           tar -czf "$RUNNER_TEMP/dagment-release.tar.gz"
           --exclude=.git
           --exclude=node_modules
-          --exclude=dist
           --exclude='.codex*'
           -C "$GITHUB_WORKSPACE" .
 

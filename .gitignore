@@ -72,6 +72,9 @@ typings/
 # Nuxt generate
 dist
 
+# Local Codex deployment keys and scratch files
+.codex_*
+
 # vuepress build output
 .vuepress/dist
 

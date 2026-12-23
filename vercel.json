@@ -5,15 +5,15 @@
   "redirects": [
     { "source": "/", "destination": "https://dagment-new.com/en-us/", "permanent": true },
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "dagment-com.vercel.app" }],
-      "destination": "https://dagment-new.com/:path*",
+      "destination": "https://dagment-new.com/:path",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/:path(.*)",
       "has": [{ "type": "host", "value": "www.dagment-new.com" }],
-      "destination": "https://dagment-new.com/:path*",
+      "destination": "https://dagment-new.com/:path",
       "permanent": true
     }
   ],

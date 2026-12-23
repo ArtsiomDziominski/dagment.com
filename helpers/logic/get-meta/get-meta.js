@@ -2,8 +2,8 @@ import siteConfig from '@/site-config'
 
 const configs = {
   '/': [
-    'Business database - Competitive and Sales intelligence | Dagment',
-    'Database of 250+ million companies with up-to-date data and contacts. Track companies in real time, integrate data via API, explore the market at a qualitatively new level.'
+    'Dagment | Company Search and Business Monitoring',
+    'Search for companies by name and jurisdiction, check registration details and track changes to suppliers, customers and competitors with Dagment.'
   ],
   '/account/activation/{code}/': ['Account - Activation'],
   '/account/login/': ['Account - Log in | Dagment', ''],
@@ -62,11 +62,17 @@ const configs = {
   '/dashboard/settings/security/': ['Security Settings | Dagment'],
   '/dashboard/support/': ['Support - Dashboard | Dagment'],
   '/dashboard/support/topics/{topic_number}/': ['Support topic — Dashboard'],
-  '/info/': ['Knowledge Base'],
-  '/info/contact-us/': ['Contacts'],
+  '/info/': [
+    'Company Research Guide | Dagment',
+    'Learn how to identify the right company, compare registration details and monitor new businesses in Dagment.'
+  ],
+  '/info/contact-us/': [
+    'Contact Dagment | Sales and Support',
+    'Contact Dagment Corporation for help with company records, data exports, API access and account questions.'
+  ],
   '/info/pricing/': [
-    'Pricing & Payment options | Dagment',
-    'Flexible subscription and payment options. You choose what to use.'
+    'Pricing and Data Requests | Dagment',
+    'Find out how Dagment credits work and what to include in a request for company data, bulk exports or API access.'
   ],
   '/info/pages/documents-terms-of-service-1/': ['Terms of Service | Dagment', ''],
   '/info/pages/documents-privacy-policy-2/': ['Privacy Policy | Dagment', ''],

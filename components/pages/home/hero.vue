@@ -1,14 +1,15 @@
 <template lang="pug">
 .home-hero-component.rounded-2xl
   .w-container.md
-    h1 More data about every business
-    .text Dagment collects a wide variety of reliable data on 205M companies, standardizes it, and builds efficient tools to help your business grow faster.
+    h1 Find and track companies
+    .text Search Dagment by company name and jurisdiction. Check when a business registered, review its status and follow changes to the companies you work with.
     .hero-buttons.flex.gap-10
       nuxt-link(:to="localePath('/account/sign-up/')")
         md-filled-button Sign up for free
       nuxt-link(:to="localePath('/companies/search/')")
         md-outlined-button.color-dark-1 Browse Companies
-    p.sub-text.color-gray-4 Forever free with most features available.
+    p.sub-text.color-gray-4
+      nuxt-link.color-blue-7(:to="localePath('/info/')") Read the company research guide
     .home-table-container
       .home-info-block.flex.gap-24
         .block.flex.gap-10

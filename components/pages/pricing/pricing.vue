@@ -3,7 +3,20 @@
   Sidebar
 
   .grow.overflow-x-auto
-    .pricing-component.grow pricing page
+    .pricing-component.grow.p-30
+      Breadcrumbs.mb-20(:list="['Pricing and data requests']")
+      .flex.column.gap-24.bg-light-1.rounded-2xl.p-30.lh-24
+        section
+          h2.fz-24.mb-10 How Dagment credits work
+          p Dagment uses credits to measure usage. Each product has a unit, such as one company profile or one API call. Multiply the credit cost per unit by the number of units you need.
+        section(v-if="products.length")
+          h2.fz-20.mb-10 Credits per unit
+          ul
+            li(v-for="product in products" :key="product.id") {{ product.name }} — {{ product.credits }} credits per {{ product.unit }}
+        section
+          h2.fz-20.mb-10 Get a quote for company data
+          p For a one-time export, tell us which regions and company fields you need and how many records you expect. For API access, include your estimated monthly call volume and how often you plan to refresh the data.
+          nuxt-link.color-blue-7(:to="localePath('/info/contact-us/')") Contact Dagment for current rates
 </template>
 
 <script>

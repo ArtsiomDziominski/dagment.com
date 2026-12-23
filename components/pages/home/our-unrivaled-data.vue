@@ -1,6 +1,7 @@
 <template lang="pug">
 .our-unrivaled-data-component.w-container.md
-  h2.home-page-title Examples of our data
+  h2.home-page-title How to tell similar company names apart
+  p.mb-20 Compare the jurisdiction and registration date in these sample records. A shared name alone does not establish that two records refer to the same legal entity.
   .table-container
     table
       thead
@@ -9,7 +10,6 @@
           th Jurisdiction
           th Status
           th Registered on
-          th 
       tbody
         tr(v-for="item in $options.list" :key="item.legalName")
           td {{ item.legalName }}
@@ -21,14 +21,8 @@
                 div.jurisdiction {{ item.jurisdiction }}
           td {{ item.status }}
           td {{ item.registeredOn }}
-          td.pr-0
-            nuxt-link(:to="localePath(item.href)")
-              md-icon-button(aria-label="More info")
-                md-icon
-                  svg(xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor")
-                    path(d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z")
     .table-link
-      nuxt-link.mt-auto.color-blue-7(to="/") View all companies   
+      nuxt-link.mt-auto.color-blue-7(:to="localePath('/companies/search/')") Search companies
 </template>
 
 <script>

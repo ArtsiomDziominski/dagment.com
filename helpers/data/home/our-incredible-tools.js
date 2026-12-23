@@ -1,110 +1,125 @@
 export default [
   {
-    title: 'Solutions for growth',
+    title: 'Research customers, competitors and suppliers',
     items: [
       {
         name: 'Competitive intelligence',
-        text: 'Gain unique insights into your competitors, customers and suppliers based on 10+ billion business data records.',
-        href: '/',
+        text: 'Compare the registration dates and locations of businesses entering the same market.',
+        href: '/companies/search/',
+        label: 'Search companies',
         image: '/home/cells/competitive_intelligence.png'
       },
       {
-        name: 'Sales intelligence',
-        text: 'Discover more customers based on the most detailed real-world business data. Get contacts of those who are ready to buy.',
-        href: '/',
+        name: 'Sales prospecting',
+        text: 'Find newly registered businesses in your territory and review them before adding them to a prospect list.',
+        href: '/companies/monitoring/new/',
+        label: 'Monitor new companies',
         image: '/home/cells/sales_intelligence.png'
       },
       {
-        name: 'Data Management',
-        text: 'Keep your business partner, customer and supplier data complete, accurate and up-to-date.',
-        href: '/',
+        name: 'Supplier research',
+        text: 'Keep potential suppliers together so you can return to their profiles during procurement.',
+        href: '/companies/lists/',
+        label: 'Open company lists',
         image: '/home/cells/data_management.png'
       }
     ]
   },
   {
-    title: 'Tools for productivity',
+    title: 'Company search and monitoring tools',
     items: [
       {
-        name: 'Advanced search',
-        text: 'The most powerful and detailed business data search in the world. 4000+ parameters to search for companies that exactly match your requirements.',
-        href: '/info/pages/tools-advanced-search-8/',
+        name: 'Company search',
+        text: 'Start with a legal name, then narrow the matches by jurisdiction to find the business on your invoice.',
+        href: '/companies/search/',
+        label: 'Search the database',
         image: '/home/cells/advanced_search.png'
       },
       {
-        name: 'Tracking new companies',
-        text: 'Get notified about each new company globally that matches your requirements. Automate the search for clients, competitors, suppliers.',
-        href: '/info/pages/tools-tracking-legal-entities-new-347/',
+        name: 'New registrations',
+        text: 'Follow businesses as they register in a region and look for new customers or competitors.',
+        href: '/companies/monitoring/new/',
+        label: 'Set up monitoring',
         image: '/home/cells/tracking_new_companies.png'
       },
       {
-        name: 'Tracking company updates',
-        text: "Get notified about every update and change of your competitors and suppliers. Don't miss events that are important for your business.",
-        href: '/info/pages/tools-tracking-legal-entities-existing-348/',
+        name: 'Company updates',
+        text: 'Choose the suppliers or customers you want to follow and review changes to their records.',
+        href: '/companies/monitoring/updates/',
+        label: 'Track changes',
         image: '/home/cells/tracking_company_updates.png'
       },
       {
         name: 'Data enrichment',
-        text: 'Fill gaps in your existing customer and supplier data. Send us your list and get everything we have in return.',
-        href: '/info/pages/tools-api-legal-entities-use-cases-data-enrichment-340/',
+        text: 'Identify gaps in a customer list, such as a missing jurisdiction or registration date. Ask which fields Dagment can supply.',
+        href: '/info/contact-us/',
+        label: 'Discuss a dataset',
         image: '/home/cells/data_enrichment.png'
       },
       {
         name: 'Bulk data export',
-        text: 'Customizable export of all data in CSV, XML, JSON formats.',
-        href: '/info/pages/tools-bulk-data-export-12/',
+        text: 'Define the countries, fields and file format for a one-time export or a recurring data delivery.',
+        href: '/info/pricing/',
+        label: 'Plan an export',
         image: '/home/cells/bulk_data_export.png'
       },
       {
-        name: 'API',
-        text: 'Sync Dagment and our 10+ billion business data records with your internal applications.',
-        href: '/info/pages/tools-api-10/',
+        name: 'API access',
+        text: 'Estimate how often your application will look up a company or refresh an existing record.',
+        href: '/info/pricing/',
+        label: 'Plan API usage',
         image: '/home/cells/api.png'
       }
     ]
   },
   {
-    title: "Data you won't find anywhere else",
+    title: 'What to check in a company record',
     items: [
       {
-        name: 'Data sources',
-        text: '99.9% of our data sources are federal and local authorities in 117 countries with the highest level of data reliability and verified data provenance.',
-        href: '/',
+        name: 'Jurisdiction',
+        text: 'A company can operate in one place and register in another. Use its place of registration to check a match.',
+        href: '/info/',
+        label: 'Read the research guide',
         image: '/home/cells/data_sources.png'
       },
       {
-        name: 'Data diversity',
-        text: 'Small data matters. Dagment is the most diverse and detailed business database globally. We collect and process 73 types of data.',
-        href: '/',
+        name: 'Legal name',
+        text: 'Include the legal suffix when comparing two similar names. A corporation and an LLC may share a trading name.',
+        href: '/companies/search/',
+        label: 'Look up a legal name',
         image: '/home/cells/data_diversity.png'
       },
       {
-        name: 'Data update frequency',
-        text: 'Dagment updates data from thousands of data sources every day. Essential data is updated daily.',
-        href: '/',
+        name: 'Registration date',
+        text: 'Check the incorporation date against a source document to help distinguish similarly named companies.',
+        href: '/info/',
+        label: 'Check a match',
         image: '/home/cells/data_update_frequency.png'
       }
     ]
   },
   {
-    title: 'Use cases',
+    title: 'How teams use Dagment',
     items: [
       {
-        name: 'KYC',
-        text: 'Know your customer. Verify your client and learn about the risks involved in maintaining a business relationship.',
-        href: '/',
+        name: 'Customer onboarding',
+        text: 'Match the legal name and registration number on a contract before adding a new company to your records.',
+        href: '/info/',
+        label: 'Review the steps',
         image: '/home/cells/kyc.png'
       },
       {
-        name: 'Data entry automation',
-        text: 'Simplify the data entry process for your employees and clients with accurate and reliable data. Reduce business expenses on routine processes.',
-        href: '/info/pages/tools-api-legal-entities-use-cases-data-entry-automation-339/',
+        name: 'CRM maintenance',
+        text: 'Use consistent company names and jurisdictions across your records to reduce manual corrections.',
+        href: '/info/contact-us/',
+        label: 'Ask about data integration',
         image: '/home/cells/data_entry_automation.png'
       },
       {
-        name: 'Data quality risk management',
-        text: 'Reduce the risks associated with incomplete and inaccurate data. Sync your data with data from government databases.',
-        href: '/info/pages/tools-profiles-legal-entities-use-cases-data-quality-risk-management-326/',
+        name: 'Portfolio reviews',
+        text: 'Group the companies you work with so you can revisit the same set during each review.',
+        href: '/companies/lists/',
+        label: 'Organize companies',
         image: '/home/cells/data_quality_risk_management.png'
       }
     ]

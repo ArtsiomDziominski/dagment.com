@@ -1,5 +1,9 @@
-// In a static (SPA) build nuxtServerInit never runs, so run it on the client
+// Prerendered pages are anonymous. Restore visitor state after hydration.
 export default async ({ store, nuxtState }) => {
-  if (nuxtState && nuxtState.serverRendered && !nuxtState.spa) return
-  await store.dispatch('nuxtServerInit', store.app.context)
+  const init = () => store.dispatch('nuxtServerInit', store.app.context)
+  if (nuxtState && nuxtState.serverRendered && !nuxtState.spa) {
+    if (process.static) window.onNuxtReady(init)
+    return
+  }
+  await init()
 }

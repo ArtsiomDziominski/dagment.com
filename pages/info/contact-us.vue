@@ -41,6 +41,7 @@ export default {
     HomeGridItem
   },
   async asyncData({ store }) {
+    if (process.static && process.server) return
     await store.dispatch('support/getSupportToken').catch(() => {})
   },
   computed: {

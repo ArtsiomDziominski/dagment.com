@@ -1,4 +1,6 @@
 import { defineNuxtConfig } from '@nuxt/bridge'
+import { readFileSync } from 'fs'
+import { resolve } from 'path'
 import $siteConfig from './site-config.js'
 
 export default defineNuxtConfig({
@@ -64,6 +66,15 @@ export default defineNuxtConfig({
   router: {
     trailingSlash: true,
     middleware: ['redirect']
+  },
+
+  // The custom router does not populate Nuxt's generated routes list.
+  generate: {
+    crawler: false,
+    routes() {
+      const sitemap = readFileSync(resolve(__dirname, 'static/sitemap.xml'), 'utf8')
+      return Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url).pathname)
+    }
   },
 
   serverMiddleware: [],

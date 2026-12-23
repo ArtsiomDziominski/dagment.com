@@ -51,6 +51,7 @@ export const mutations = {
 
 export const actions = {
   async nuxtServerInit(store, ctx) {
+    if (process.static && process.server) return
     await initServer(store, ctx, {
       $axios: this.$axios,
       $cookie: this.$cookie,

@@ -55,6 +55,7 @@ export default {
     HomeGridItem
   },
   async asyncData({ store }) {
+    if (process.static && process.server) return { topics: [] }
     await store.dispatch('support/getSupportToken').catch(() => {})
     const topics = await store.dispatch('helpimi/getTopics').catch(() => [])
     return { topics: Array.isArray(topics) ? topics : [] }

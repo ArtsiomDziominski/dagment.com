@@ -10,6 +10,7 @@ export default {
     Pricing
   },
   async asyncData({ $api }) {
+    if (process.static && process.server) return { products: [] }
     const products = await $api('getProducts').then((res) => res.data).catch(() => [])
     return { products: Array.isArray(products) ? products : [] }
   }
